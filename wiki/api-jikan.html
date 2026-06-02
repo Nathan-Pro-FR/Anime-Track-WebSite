@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Track Wiki — API Jikan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Anime-Track-WebSite.css"/>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-logo">🎬 Anime Track Wiki</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Documentation</div>
+            <a href="../Anime-Track-WebSite.html" class="sidebar-link"><i class="fa-solid fa-book"></i> Bienvenue</a>
+            <a href="fonctionnement.html" class="sidebar-link"><i class="fa-solid fa-star"></i> Fonctionnement</a>
+            <a href="api-jikan.html" class="sidebar-link active"><i class="fa-solid fa-code"></i> API Jikan</a>
+            
+            <div class="nav-section-title">Légal & Sécurité</div>
+            <a href="confidentialite.html" class="sidebar-link"><i class="fa-solid fa-shield-halved"></i> Confidentialité</a>
+            <a href="cgu-tos.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> CGU (ToS)</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="https://nathan-pro-fr.github.io/Anime-Track/" class="btn-launch-sidebar">
+                <i class="fa-solid fa-rocket"></i> Ouvrir l'App
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="content-container">
+            <header class="wiki-header">
+                <h1>Données & Synchronisation</h1>
+                <p>Découvrez comment l'application communique avec les bases de données mondiales.</p>
+            </header>
+
+            <div class="wiki-card">
+                <h2><i class="fa-solid fa-code" style="color: #50bfff;"></i> L'API Jikan (MyAnimeList)</h2>
+                <p>Pour vous fournir des données complètes, à jour et gratuites, Anime Track est propulsé par l'API <strong>Jikan</strong>.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Qu'est-ce que Jikan ?</strong> Jikan (時間) signifie "Temps" en japonais. C'est l'API de scraping open-source la plus populaire dédiée à MyAnimeList, la base de données de référence mondiale.</p>
+                </div>
+
+                <h3>Pourquoi ce choix ?</h3>
+                <ul>
+                    <li><strong>Fiabilité :</strong> Accès instantané à des milliers d'animes (synopsis, affiches, nombre officiel d'épisodes).</li>
+                    <li><strong>Zéro Compte Requis :</strong> Contrairement à d'autres plateformes, vous n'avez pas besoin de créer de clé d'API ou de compte tiers pour effectuer vos recherches.</li>
+                    <li><strong>Optimisation :</strong> Un système d'anti-rebond (debounce) est intégré à notre code pour limiter les requêtes répétitives et préserver votre bande passante.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Track — À propos & Wiki</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Anime-Track-WebSite.css"/>
+</head>
+<body>
+
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-logo">🎬 Anime Track Wiki</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Documentation</div>
+            <a href="Anime-Track-WebSite.html" class="sidebar-link active"><i class="fa-solid fa-book"></i> Bienvenue</a>
+            <a href="wiki/fonctionnement.html" class="sidebar-link"><i class="fa-solid fa-star"></i> Fonctionnement</a>
+            <a href="wiki/api-jikan.html" class="sidebar-link"><i class="fa-solid fa-code"></i> API Jikan</a>
+            
+            <div class="nav-section-title">Légal & Sécurité</div>
+            <a href="wiki/confidentialite.html" class="sidebar-link"><i class="fa-solid fa-shield-halved"></i> Confidentialité</a>
+            <a href="wiki/cgu-tos.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> CGU (ToS)</a>
+
+            <div class="nav-section-title">À propos de...</div>
+            <a href="wiki/nous.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i>Nous</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="https://nathan-pro-fr.github.io/Anime-Track/" class="btn-launch-sidebar">
+                <i class="fa-solid fa-rocket"></i> Ouvrir l'App
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="content-container">
+            <header class="wiki-header">
+                <h1>🎬 Anime Track Wiki</h1>
+                <p>Explorez la documentation officielle, le fonctionnement de l'API et nos engagements de transparence.</p>
+            </header>
+
+            <div class="wiki-card">
+                <h2><i class="fa-solid fa-book" style="color: #5e72e4;"></i> Bienvenue sur le Wiki Officiel</h2>
+                <p>Sélectionnez une catégorie dans le menu de navigation sur votre gauche pour découvrir en détail les coulisses technologiques d'Anime Track.</p>
+                
+                <div class="highlight-box">
+                    <p>Ce Wiki est entièrement open-source. Si vous remarquez une erreur ou souhaitez enrichir la documentation, n'hésitez pas à ouvrir une Pull Request sur notre dépôt GitHub.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="Anime-Track-WebSite.js"></script>
+</body>
+</html>

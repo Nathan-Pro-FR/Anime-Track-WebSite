@@ -1,0 +1,373 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #0b0b0f 0%, #14141f 100%);
+    --card-bg: #171725;
+    --card-border: rgba(255, 255, 255, 0.06);
+    --text-main: #f3f4f6;
+    --text-muted: #6c7293;
+    --accent: #5e72e4;
+    --accent-hover: #4353cc;
+    --sidebar-bg: #11111a;
+    --sidebar-width: 280px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.6;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* --- BOUTON DE BASCULE (TOGGLE) --- */
+.sidebar-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    z-index: 200;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* --- SIDEBAR LATÉRALE --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 150;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* État replié sur PC (masqué par défaut si on active la classe) */
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+.sidebar-header {
+    padding: 30px 24px 30px 75px; /* Laisse la place pour le bouton toggle */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.sidebar-logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+}
+
+.nav-section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin: 16px 0 8px 12px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c1c4d6;
+    text-decoration: none;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link i {
+    width: 18px;
+    text-align: center;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #fff;
+}
+
+.sidebar-link:hover i {
+    color: #fff;
+}
+
+.sidebar-link.active {
+    background-color: rgba(94, 114, 228, 0.1);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.sidebar-link.active i {
+    color: var(--accent);
+}
+
+.sidebar-footer {
+    padding: 20px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.btn-launch-sidebar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(94, 114, 228, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-launch-sidebar:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* --- ZONE DE CONTENU PRINCIPALE --- */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Quand la sidebar est fermée, le texte prend toute la place */
+body.sidebar-collapsed .main-content {
+    margin-left: 0;
+}
+
+.content-container {
+    width: 100%;
+    max-width: 800px;
+    padding-top: 20px; /* Laisse de l'air pour le bouton sur mobile */
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); } 
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wiki-header {
+    margin-bottom: 40px;
+    padding-left: 50px; /* Aligne le titre par rapport au bouton toggle */
+}
+
+body.sidebar-collapsed .wiki-header {
+    padding-left: 50px;
+}
+
+.wiki-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    background: linear-gradient(90deg, #fff, #9ca3af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.wiki-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.wiki-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin: 25px 0 10px;
+    color: #fff;
+}
+
+p {
+    margin-bottom: 15px;
+    color: #c1c4d6;
+    font-size: 0.95rem;
+}
+
+ul {
+    margin-bottom: 20px;
+    padding-left: 20px;
+    color: #c1c4d6;
+}
+
+li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.highlight-box {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 4px solid var(--accent);
+    padding: 15px 20px;
+    border-radius: 0 10px 10px 0;
+    margin: 20px 0;
+}
+
+.highlight-box p {
+    margin: 0;
+    font-style: italic;
+}
+
+/* --- SYSTÈME DE TUTORIELS --- */
+.tutorial-step {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.badge {
+    background: var(--accent);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.wiki-image-container {
+    background: #0f0f16;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px;
+    margin: 18px 0 28px 0;
+    text-align: center;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.wiki-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.2s ease;
+}
+
+.image-caption {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* --- OVERLAY SOMBRE SUR MOBILE --- */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 140;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+body.sidebar-open .sidebar-overlay {
+    display: block;
+    opacity: 1;
+}
+
+/* --- ADAPTATION MOBILE COMPLÈTE --- */
+@media (max-width: 768px) {
+    /* Masquée par défaut à gauche sur mobile */
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    /* Affichée si on l'ouvre */
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+    
+    .sidebar-header {
+        padding: 30px 24px; /* Reset padding car le bouton flotte au-dessus sur mobile */
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 80px 16px 40px 16px;
+    }
+    
+    .wiki-header {
+        padding-left: 0;
+        margin-top: 10px;
+    }
+    
+    .wiki-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .wiki-card {
+        padding: 20px;
+    }
+}
